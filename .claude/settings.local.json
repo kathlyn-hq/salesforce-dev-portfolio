@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.officialgazette.gov.ph)",
+      "WebFetch(domain:lawphil.net)",
+      "Bash(curl -s -I -A \"Mozilla/5.0\" \"https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html\")",
+      "Bash(python3 -c ' *)",
+      "WebSearch",
+      "WebFetch(domain:elibrary.judiciary.gov.ph)",
+      "Bash(curl -sL --max-time 15 -o /dev/null -w \"HTTP %{http_code}\\\\n\" \"https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/353\")",
+      "Bash(curl -sL --max-time 20 \"https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/353\" -o /private/tmp/claude-501/-Users-kathpalubon-Documents-Claude-Code-Test-1/d28e3b8e-ecb8-4dc6-a687-99f20c3c6d53/scratchpad/sc_consti.html)",
+      "Bash(curl -sL --max-time 15 -o /dev/null -w \"RA386\\(CivilCode\\) elibrary search: %{http_code}\\\\n\" \"https://elibrary.judiciary.gov.ph/thebookshelf/search/1949/386\")",
+      "Bash(curl -sL --max-time 15 -o /dev/null -w \"AM 19-08-15-SC elibrary: %{http_code}\\\\n\" \"https://elibrary.judiciary.gov.ph/thebookshelf/search/2019/19-08-15-sc\")",
+      "Bash(find / -maxdepth 6 -iname \"codals_final*\")",
+      "Read(//private/tmp/**)",
+      "Bash(awk '{print $2}')",
+      "Bash(node -e ' *)",
+      "Bash(node parse_civpro.js)",
+      "Bash(npm install *)",
+      "Bash(python3 parse_sc_constitution.py)",
+      "Bash(node /private/tmp/claude-501/-Users-kathpalubon-Documents-Claude-Code-Test-1/d28e3b8e-ecb8-4dc6-a687-99f20c3c6d53/scratchpad/parse_book2.js /private/tmp/claude-501/-Users-kathpalubon-Documents-Claude-Code-Test-1/d28e3b8e-ecb8-4dc6-a687-99f20c3c6d53/scratchpad/book_noSuf.html /private/tmp/claude-501/-Users-kathpalubon-Documents-Claude-Code-Test-1/d28e3b8e-ecb8-4dc6-a687-99f20c3c6d53/scratchpad/rpc_book2_full.json)",
+      "Bash(node parse_crimpro.js)",
+      "Read(//tmp/**)",
+      "Bash(grep -n \"^RULE \\\\|^GENERAL PROVISION$\\\\|^Rule 99\\\\|^RULE 99\" /tmp/spro_lines.txt)",
+      "Bash(node parse_spro.js)",
+      "Bash(grep -A1 \"^RULE 102$\" /tmp/spro_lines.txt)"
+    ]
+  }
+}

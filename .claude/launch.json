@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "batas-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/-Users-kathpalubon-Documents-Claude-Code-Test-1/d28e3b8e-ecb8-4dc6-a687-99f20c3c6d53/scratchpad/app/serve.js"
+      ],
+      "port": 8932
+    }
+  ]
+}
