@@ -1,0 +1,26 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loading"><lightning-spinner alternative-text="Opening your secure workspace"></lightning-spinner></div>
+    </template>
+    <template if:true={errorMessage}>
+        <div class="error" role="alert">{errorMessage}</div>
+    </template>
+    <template if:true={showViewSwitcher}>
+        <section class="view-switcher" aria-label="Administrator preview controls">
+            <div>
+                <span class="switcher-label">ADMINISTRATOR VIEW</span>
+                <p>Switch workspaces to review both portal experiences.</p>
+            </div>
+            <lightning-button-group>
+                <lightning-button label="Staff workspace" variant={staffButtonVariant} onclick={handleStaffView}></lightning-button>
+                <lightning-button label="Resident preview" variant={residentButtonVariant} onclick={handleResidentView}></lightning-button>
+            </lightning-button-group>
+        </section>
+    </template>
+    <template if:true={isResidentView}>
+        <c-resident-water-portal></c-resident-water-portal>
+    </template>
+    <template if:true={isStaffView}>
+        <c-staff-water-portal user-name={userName}></c-staff-water-portal>
+    </template>
+</template>

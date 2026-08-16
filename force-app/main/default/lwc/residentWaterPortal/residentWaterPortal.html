@@ -1,0 +1,171 @@
+<template>
+    <div class="portal-shell">
+        <section class="hero slds-grid slds-wrap slds-grid_vertical-align-center">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                <p class="eyebrow">BARANGAY WATER SERVICES</p>
+                <h1>Welcome, {residentName}</h1>
+                <p class="hero-copy">View your water-service history, balances, payments, and requests in one place.</p>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 hero-action">
+                <lightning-button
+                    label="Report a concern"
+                    variant="brand"
+                    icon-name="utility:case"
+                    onclick={openRequestForm}>
+                </lightning-button>
+            </div>
+        </section>
+
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <lightning-spinner alternative-text="Loading your water account" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="message-panel error-panel" role="alert">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                <span>{errorMessage}</span>
+                <lightning-button label="Try again" variant="base" onclick={loadData}></lightning-button>
+            </div>
+        </template>
+
+        <template if:true={hasData}>
+            <section class="summary-grid" aria-label="Account summary">
+                <article class="summary-card">
+                    <span class="summary-icon blue"><lightning-icon icon-name="utility:water" size="small"></lightning-icon></span>
+                    <div><strong>{connectionCount}</strong><span>Connections</span></div>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-icon amber"><lightning-icon icon-name="utility:moneybag" size="small"></lightning-icon></span>
+                    <div><strong><lightning-formatted-number value={outstandingBalance} format-style="currency" currency-code="PHP"></lightning-formatted-number></strong><span>Outstanding balance</span></div>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-icon indigo"><lightning-icon icon-name="utility:success" size="small"></lightning-icon></span>
+                    <div><strong>{paidBillCount}</strong><span>Paid bills</span></div>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-icon coral"><lightning-icon icon-name="utility:case" size="small"></lightning-icon></span>
+                    <div><strong>{openRequestCount}</strong><span>Open requests</span></div>
+                </article>
+            </section>
+
+            <section class="content-card">
+                <lightning-tabset variant="scoped" active-tab-value={activeTab}>
+                    <lightning-tab label="Connections" value="connections">
+                        <template if:true={hasConnections}>
+                            <div class="connection-grid">
+                                <template for:each={connectionCards} for:item="connection">
+                                    <article class="connection-card" key={connection.Id}>
+                                        <div class="card-heading">
+                                            <div>
+                                                <p class="label">METER NUMBER</p>
+                                                <h2>{connection.Meter_Number__c}</h2>
+                                            </div>
+                                            <span class={connection.statusClass}>{connection.Status__c}</span>
+                                        </div>
+                                        <dl>
+                                            <div><dt>Service address</dt><dd>{connection.Service_Address__c}</dd></div>
+                                            <div><dt>Purok</dt><dd>{connection.purokLabel}</dd></div>
+                                            <div><dt>Connected</dt><dd><lightning-formatted-date-time value={connection.Connection_Date__c} time-zone="UTC"></lightning-formatted-date-time></dd></div>
+                                        </dl>
+                                    </article>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={hasConnections}><div class="empty-state">No water connections are linked to this account.</div></template>
+                    </lightning-tab>
+
+                    <lightning-tab label="Meter Readings" value="readings">
+                        <template if:true={hasReadings}>
+                            <lightning-datatable key-field="Id" data={readings} columns={readingColumns} hide-checkbox-column></lightning-datatable>
+                        </template>
+                        <template if:false={hasReadings}><div class="empty-state">No meter readings are available yet.</div></template>
+                    </lightning-tab>
+
+                    <lightning-tab label="Bills & Payments" value="billing">
+                        <div class="payment-notice">
+                            <div>
+                                <strong>Online payment review</strong>
+                                <p>GCash, PayMaya, and QR Code submissions receive a temporary invoice. Your balance changes only after billing staff verify the payment.</p>
+                            </div>
+                            <lightning-button label="Submit payment" variant="brand" icon-name="utility:money" onclick={openPaymentForm} disabled={noOutstandingBills}></lightning-button>
+                        </div>
+                        <h2 class="section-title">Bills</h2>
+                        <template if:true={hasBillings}>
+                            <lightning-datatable key-field="Id" data={billings} columns={billingColumns} hide-checkbox-column></lightning-datatable>
+                        </template>
+                        <template if:false={hasBillings}><div class="empty-state">No bills are available yet.</div></template>
+                        <h2 class="section-title section-gap">Payment history</h2>
+                        <template if:true={hasPayments}>
+                            <lightning-datatable key-field="Id" data={payments} columns={paymentColumns} hide-checkbox-column></lightning-datatable>
+                        </template>
+                        <template if:false={hasPayments}><div class="empty-state">No payments are recorded yet.</div></template>
+                    </lightning-tab>
+
+                    <lightning-tab label="Service Requests" value="requests">
+                        <div class="tab-action"><lightning-button label="New service request" variant="brand" onclick={openRequestForm}></lightning-button></div>
+                        <template if:true={hasRequests}>
+                            <lightning-datatable key-field="Id" data={serviceRequests} columns={requestColumns} hide-checkbox-column wrap-text-max-lines="3"></lightning-datatable>
+                        </template>
+                        <template if:false={hasRequests}><div class="empty-state">You have no service requests.</div></template>
+                    </lightning-tab>
+
+                    <lightning-tab label="Documents" value="documents">
+                        <template if:true={hasDocuments}>
+                            <lightning-datatable key-field="Id" data={documents} columns={documentColumns} hide-checkbox-column wrap-text-max-lines="3"></lightning-datatable>
+                        </template>
+                        <template if:false={hasDocuments}><div class="empty-state">No indexed documents are available yet.</div></template>
+                    </lightning-tab>
+                </lightning-tabset>
+            </section>
+        </template>
+    </div>
+
+    <template if:true={showRequestForm}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="request-heading" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon class="slds-modal__close" icon-name="utility:close" alternative-text="Close" variant="bare-inverse" onclick={closeRequestForm}></lightning-button-icon>
+                    <h2 id="request-heading" class="slds-text-heading_medium">Report a water-service concern</h2>
+                    <p class="slds-m-top_x-small">Your request will be sent to the barangay water service desk.</p>
+                </header>
+                <div class="slds-modal__content slds-p-around_large">
+                    <lightning-combobox name="requestType" label="Concern type" value={requestType} options={requestTypeOptions} onchange={handleRequestTypeChange} required></lightning-combobox>
+                    <lightning-combobox class="slds-m-top_medium" name="connection" label="Water connection" value={selectedConnectionId} options={connectionOptions} onchange={handleConnectionChange} required={connectionRequired} disabled={noConnections}></lightning-combobox>
+                    <template if:true={isNewConnection}><p class="field-help">A water connection is not required for a new-connection request.</p></template>
+                    <lightning-textarea class="slds-m-top_medium" name="description" label="Describe the concern" value={requestDescription} onchange={handleDescriptionChange} maxlength="32768" required></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeRequestForm}></lightning-button>
+                    <lightning-button class="slds-m-left_small" label="Submit request" variant="brand" onclick={submitRequest} disabled={isSubmitting}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <template if:true={showPaymentForm}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="payment-heading" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon class="slds-modal__close" icon-name="utility:close" alternative-text="Close" variant="bare-inverse" onclick={closePaymentForm}></lightning-button-icon>
+                    <h2 id="payment-heading" class="slds-text-heading_medium">Submit payment for review</h2>
+                    <p class="slds-m-top_x-small">This creates a temporary invoice until billing staff verify receipt.</p>
+                </header>
+                <div class="slds-modal__content slds-p-around_large">
+                    <lightning-combobox class="payment-input" label="Bill" value={selectedBillingId} options={outstandingBillOptions} onchange={handleBillingChange} required></lightning-combobox>
+                    <lightning-input class="payment-input slds-m-top_medium" type="number" label="Amount paid" value={paymentAmount} min="0.01" step="0.01" formatter="currency" onchange={handlePaymentAmountChange} required></lightning-input>
+                    <lightning-combobox class="payment-input slds-m-top_medium" label="Payment method" value={paymentMethod} options={residentPaymentMethodOptions} onchange={handlePaymentMethodChange} required></lightning-combobox>
+                    <lightning-input class="payment-input slds-m-top_medium" type="text" label="Transaction reference" value={paymentReference} maxlength="80" onchange={handlePaymentReferenceChange} required></lightning-input>
+                    <p class="field-help">Enter the reference shown by GCash, PayMaya, or the QR payment confirmation.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closePaymentForm}></lightning-button>
+                    <lightning-button class="slds-m-left_small" label="Create temporary invoice" variant="brand" onclick={submitPaymentDetails} disabled={isSubmitting}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

@@ -5,8 +5,9 @@
       "default": true
     }
   ],
-  "name": "test1",
+  "name": "barangay-water-system",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "67.0"
 }
+

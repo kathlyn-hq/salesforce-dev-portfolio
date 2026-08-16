@@ -1,0 +1,110 @@
+<template>
+    <div class="staff-shell">
+        <section class="staff-hero">
+            <div>
+                <p class="eyebrow">BARANGAY WATER OPERATIONS</p>
+                <h1>Staff Workspace</h1>
+                <p>Signed in as {userName}. Only tools assigned to your role are shown.</p>
+            </div>
+            <lightning-icon icon-name="utility:groups" size="large" variant="inverse"></lightning-icon>
+        </section>
+
+        <template if:true={hasNoRole}>
+            <section class="notice">
+                <lightning-icon icon-name="utility:lock" size="small"></lightning-icon>
+                <div>
+                    <h2>No staff function assigned</h2>
+                    <p>Your login is approved, but an administrator must assign a Water System staff role before tools appear.</p>
+                </div>
+            </section>
+        </template>
+
+        <template if:false={hasNoRole}>
+            <section class="workspace-card">
+                <lightning-tabset variant="scoped">
+                    <template if:true={canReadMeters}>
+                        <lightning-tab label="Meter Reading">
+                            <div class="tool-intro"><h2>Record a meter reading</h2><p>The previous value and reader are filled automatically.</p></div>
+                            <lightning-record-form object-api-name="Meter_Reading__c" fields={meterReadingFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={canBill}>
+                        <lightning-tab label="Billing & Payment">
+                            <lightning-accordion allow-multiple-sections-open active-section-name={billingSections}>
+                                <lightning-accordion-section name="review" label="Pending payment reviews">
+                                    <div class="review-heading">
+                                        <div><h2>Payments waiting for verification</h2><p>Confirm that the money was received before clicking Verify payment.</p></div>
+                                        <lightning-badge label={pendingPaymentCount}></lightning-badge>
+                                    </div>
+                                    <template if:true={isLoadingPayments}>
+                                        <div class="queue-loading"><lightning-spinner alternative-text="Loading pending payments" size="small"></lightning-spinner></div>
+                                    </template>
+                                    <template if:true={hasPendingPayments}>
+                                        <div class="payment-review-grid">
+                                            <template for:each={pendingPayments} for:item="payment">
+                                                <article class="payment-review-card" key={payment.paymentId}>
+                                                    <div class="payment-review-title">
+                                                        <div><span>TEMPORARY INVOICE</span><h3>{payment.temporaryInvoice}</h3></div>
+                                                        <strong><lightning-formatted-number value={payment.amount} format-style="currency" currency-code="PHP"></lightning-formatted-number></strong>
+                                                    </div>
+                                                    <dl>
+                                                        <div><dt>Resident</dt><dd>{payment.residentName}</dd></div>
+                                                        <div><dt>Bill</dt><dd>{payment.billNumber}</dd></div>
+                                                        <div><dt>Method</dt><dd>{payment.method}</dd></div>
+                                                        <div><dt>Reference</dt><dd>{payment.reference}</dd></div>
+                                                        <div><dt>Submitted</dt><dd><lightning-formatted-date-time value={payment.paymentDate} time-zone="UTC"></lightning-formatted-date-time></dd></div>
+                                                    </dl>
+                                                    <div class="review-actions">
+                                                        <lightning-button label="Reject" data-payment-id={payment.paymentId} data-decision="Rejected" onclick={handlePaymentReview} disabled={isReviewingPayment}></lightning-button>
+                                                        <lightning-button label="Verify payment" variant="brand" icon-name="utility:check" data-payment-id={payment.paymentId} data-decision="Verified" onclick={handlePaymentReview} disabled={isReviewingPayment}></lightning-button>
+                                                    </div>
+                                                </article>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasPendingPayments}>
+                                        <div class="queue-empty">No resident payments are waiting for review.</div>
+                                    </template>
+                                </lightning-accordion-section>
+                                <lightning-accordion-section name="bill" label="Prepare a bill">
+                                    <p class="form-help">Choose a meter reading; its connection and consumption are copied automatically.</p>
+                                    <lightning-record-form object-api-name="Billing__c" fields={billingFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                                </lightning-accordion-section>
+                                <lightning-accordion-section name="payment" label="Record a payment">
+                                    <p class="form-help">New payments start as Pending Review. Verify them in the queue after confirming receipt.</p>
+                                    <lightning-record-form object-api-name="Payment__c" fields={paymentFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                                </lightning-accordion-section>
+                            </lightning-accordion>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={canHandleRequests}>
+                        <lightning-tab label="Concerns">
+                            <div class="tool-intro"><h2>Log a service concern</h2><p>Use this for walk-in or telephone requests.</p></div>
+                            <lightning-record-form object-api-name="Service_Request__c" fields={serviceRequestFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={canManageRecords}>
+                        <lightning-tab label="Residents & Records">
+                            <lightning-accordion allow-multiple-sections-open active-section-name="resident">
+                                <lightning-accordion-section name="resident" label="Add a resident">
+                                    <div class="tool-intro"><h2>Create a resident record</h2><p>A hidden Account and Contact are created automatically for future portal login. Staff work only with this Resident record.</p></div>
+                                    <lightning-record-form object-api-name="Resident__c" fields={residentFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                                </lightning-accordion-section>
+                                <lightning-accordion-section name="document" label="Index a historical document">
+                                    <div class="tool-intro"><h2>Catalog a paper record</h2><p>Link it to the Resident record so staff can find the history later.</p></div>
+                                    <lightning-record-form object-api-name="Document_Record__c" fields={documentFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                                </lightning-accordion-section>
+                            </lightning-accordion>
+                        </lightning-tab>
+                    </template>
+                    <template if:true={canAdminister}>
+                        <lightning-tab label="Connections">
+                            <div class="tool-intro"><h2>Create a water connection</h2><p>Link every connection to the resident’s Resident record.</p></div>
+                            <lightning-record-form object-api-name="Water_Connection__c" fields={connectionFields} columns="2" mode="edit" onsuccess={handleSuccess}></lightning-record-form>
+                        </lightning-tab>
+                    </template>
+                </lightning-tabset>
+            </section>
+        </template>
+    </div>
+</template>

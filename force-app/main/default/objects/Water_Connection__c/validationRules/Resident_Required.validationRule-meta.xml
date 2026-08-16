@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Resident_Required</fullName><active>true</active><description>Every new water connection must belong to a Resident business record.</description><errorConditionFormula>ISBLANK(Resident__c)</errorConditionFormula><errorDisplayField>Resident__c</errorDisplayField><errorMessage>Select a Resident.</errorMessage></ValidationRule>

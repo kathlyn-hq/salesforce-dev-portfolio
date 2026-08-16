@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Received_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The internal staff member who received or recorded the payment.</description>
+    <label>Received By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Payments Received</relationshipLabel>
+    <relationshipName>Payments_Received</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>
+

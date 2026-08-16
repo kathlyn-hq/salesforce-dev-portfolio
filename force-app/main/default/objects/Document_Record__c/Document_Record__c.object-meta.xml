@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A searchable catalog entry for an historical document. Attach the scanned document using Salesforce Files.</description>
+    <enableActivities>true</enableActivities>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Document Record</label>
+    <nameField>
+        <displayFormat>DOC-{000000}</displayFormat>
+        <label>Document Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Document Records</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

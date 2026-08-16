@@ -1,0 +1,63 @@
+:host {
+    --water-navy: #032d60;
+    --water-blue: #0b5cab;
+    --water-mist: #eef4ff;
+    --water-coral: #ff6b4a;
+    display: block;
+    color: #181818;
+}
+
+.portal-shell { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+.hero { background: linear-gradient(125deg, var(--water-navy), #0b5cab); color: white; border-radius: 1.25rem; padding: 2rem; box-shadow: 0 18px 44px rgba(3, 45, 96, .18); }
+.eyebrow { color: #d8e6fe; font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); font-weight: 800; line-height: 1.1; margin-top: .35rem; }
+.hero-copy { color: #eef4ff; font-size: 1rem; margin-top: .65rem; max-width: 42rem; }
+.hero-action { text-align: right; }
+.loading-state { min-height: 15rem; position: relative; }
+.message-panel { align-items: center; background: white; border-radius: .75rem; display: flex; gap: .75rem; margin-top: 1rem; padding: 1rem; }
+.error-panel { border-left: .3rem solid #ba0517; }
+.summary-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.25rem 0; }
+.summary-card { align-items: center; background: white; border: 1px solid #d8e2f2; border-radius: 1rem; display: flex; gap: .85rem; min-width: 0; padding: 1rem; }
+.summary-card strong, .summary-card span { display: block; }
+.summary-card strong { color: var(--water-navy); font-size: 1.35rem; line-height: 1.2; }
+.summary-card div > span { color: #61747c; font-size: .75rem; margin-top: .2rem; }
+.summary-icon { align-items: center; border-radius: .75rem; display: flex; height: 2.6rem; justify-content: center; width: 2.6rem; }
+.summary-icon.blue { background: #dff4fb; }
+.summary-icon.amber { background: #fff1cb; }
+.summary-icon.indigo { background: #e4e5ff; }
+.summary-icon.coral { background: #ffe4dc; }
+.content-card { background: white; border: 1px solid #d8e2f2; border-radius: 1.1rem; overflow: hidden; padding: .75rem; }
+.connection-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem .2rem; }
+.connection-card { border: 1px solid #d8e2f2; border-radius: .9rem; padding: 1.2rem; }
+.card-heading { align-items: flex-start; display: flex; justify-content: space-between; gap: 1rem; }
+.label { color: #6d7f86; font-size: .68rem; font-weight: 800; letter-spacing: .09em; }
+.card-heading h2 { color: var(--water-navy); font-size: 1.2rem; font-weight: 800; margin-top: .15rem; }
+.status-pill { border-radius: 999px; font-size: .72rem; font-weight: 700; padding: .25rem .6rem; white-space: nowrap; }
+.status-active { background: #e5f0ff; color: #014486; }
+.status-disconnected, .status-closed { background: #f3e3e3; color: #8e2c2c; }
+.status-temporarily-suspended { background: #fff0cc; color: #795400; }
+.connection-card dl { display: grid; gap: .7rem; margin-top: 1rem; }
+.connection-card dt { color: #708087; font-size: .7rem; }
+.connection-card dd { font-weight: 600; margin-top: .08rem; }
+.empty-state { background: var(--water-mist); border-radius: .75rem; color: #526a73; margin: .75rem 0; padding: 2rem; text-align: center; }
+.section-title { color: var(--water-navy); font-size: 1.1rem; font-weight: 800; padding: .75rem 0 .35rem; }
+.section-gap { margin-top: 1.5rem; }
+.tab-action { display: flex; justify-content: flex-end; padding: .6rem 0; }
+.field-help { color: #5e6f76; font-size: .75rem; margin-top: .35rem; }
+.payment-notice { align-items: center; background: #eef4ff; border-radius: .75rem; display: flex; justify-content: space-between; margin: .5rem 0 1rem; padding: 1rem; }
+.payment-notice strong { color: var(--water-navy); }
+.payment-notice p { color: #526a73; font-size: .8rem; margin-top: .2rem; max-width: 46rem; }
+
+@media (max-width: 900px) {
+    .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-action { margin-top: 1rem; text-align: left; }
+}
+
+@media (max-width: 600px) {
+    .portal-shell { padding: .5rem; }
+    .hero { border-radius: .9rem; padding: 1.35rem; }
+    .summary-grid, .connection-grid { grid-template-columns: 1fr; }
+    .payment-notice { align-items: flex-start; flex-direction: column; gap: .75rem; }
+    .summary-grid { gap: .65rem; }
+    .content-card { border-radius: .8rem; padding: .3rem; }
+}

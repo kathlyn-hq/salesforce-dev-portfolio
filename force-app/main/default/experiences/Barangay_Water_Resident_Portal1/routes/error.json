@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "466fe1e0-3da3-405b-bbee-1431fae66d04",
+  "appPageId" : "ca3f0add-3466-4c87-abf3-c70e0fd26d5f",
+  "configurationTags" : [ ],
+  "devName" : "Error",
+  "id" : "dab34caa-7b6b-4605-9e09-35c515e30ee2",
+  "label" : "Error",
+  "pageAccess" : "UseParent",
+  "routeType" : "error",
+  "type" : "route",
+  "urlPrefix" : "error"
+}

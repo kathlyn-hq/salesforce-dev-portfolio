@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Barangay_Water_System</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses><apexClass>BillingPaymentReviewController</apexClass><enabled>true</enabled></classAccesses>
+    <description>Full administration of barangay water-system business records.</description>
+    <customPermissions><enabled>true</enabled><name>Water_Portal_Administration</name></customPermissions>
+    <customPermissions><enabled>true</enabled><name>Water_Portal_Billing</name></customPermissions>
+    <customPermissions><enabled>true</enabled><name>Water_Portal_Meter_Reading</name></customPermissions>
+    <customPermissions><enabled>true</enabled><name>Water_Portal_Records</name></customPermissions>
+    <customPermissions><enabled>true</enabled><name>Water_Portal_Service_Desk</name></customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Water Administrator Function</label>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Resident__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Contact</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Water_Connection__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Meter_Reading__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Billing__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Payment__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Service_Request__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Document_Record__c</object><viewAllFields>true</viewAllFields><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Water_Connection__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Resident__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Meter_Reading__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Billing__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Payment__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Service_Request__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Document_Record__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

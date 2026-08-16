@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consumption__c</fullName>
+    <description>Current reading minus the preceding meter reading. The first reading is treated as a baseline with zero consumption.</description>
+    <formula>IF(ISBLANK(Previous_Reading__c), 0, Current_Reading__c - Previous_Reading__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Consumption</label>
+    <precision>16</precision>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+</CustomField>
+

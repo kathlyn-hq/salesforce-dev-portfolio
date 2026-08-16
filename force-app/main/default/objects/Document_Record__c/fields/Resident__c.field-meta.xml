@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resident__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Deprecated Contact relationship retained temporarily for safe migration. New records use Water_Resident__c.</description>
+    <label>Legacy Contact (Deprecated)</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Document Records</relationshipLabel>
+    <relationshipName>Document_Records</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

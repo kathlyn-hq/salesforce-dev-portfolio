@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The internal staff member who took or entered the reading.</description>
+    <label>Read By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Meter Readings Entered</relationshipLabel>
+    <relationshipName>Meter_Readings_Entered</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>
+

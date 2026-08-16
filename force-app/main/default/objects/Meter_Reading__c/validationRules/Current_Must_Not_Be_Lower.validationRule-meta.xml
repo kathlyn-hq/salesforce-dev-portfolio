@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Must_Not_Be_Lower</fullName>
+    <active>true</active>
+    <description>Prevents negative consumption values.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Previous_Reading__c)), Current_Reading__c &lt; Previous_Reading__c)</errorConditionFormula>
+    <errorDisplayField>Current_Reading__c</errorDisplayField>
+    <errorMessage>Current Reading cannot be lower than Previous Reading.</errorMessage>
+</ValidationRule>
+

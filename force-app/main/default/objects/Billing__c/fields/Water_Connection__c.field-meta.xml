@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Water_Connection__c</fullName>
+    <label>Water Connection</label>
+    <referenceTo>Water_Connection__c</referenceTo>
+    <relationshipLabel>Billings</relationshipLabel>
+    <relationshipName>Billings</relationshipName>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>true</trackHistory>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>
+

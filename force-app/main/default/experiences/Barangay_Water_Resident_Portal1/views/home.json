@@ -1,0 +1,46 @@
+{
+  "appPageId" : "ca3f0add-3466-4c87-abf3-c70e0fd26d5f",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "725c7e60-0dea-4130-902c-a043483d5779",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "2fa7cc03-8350-4f5d-838f-8509670549da",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:waterCommunityPortal",
+      "id" : "92a2db78-e6b0-4b38-a6b0-2062cf56e239",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c332c56c-fd8a-4f2a-9956-ff293cd61620",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "17533a06-4227-4b7c-bfac-30b93f79230f",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Secure resident access to barangay water connections, meter readings, bills, payments, documents, and service requests.",
+        "title" : "Barangay Water Services"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "a92fa529-c65f-4a97-843a-d3f2e2ac333d",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "cc1cfeea-13ad-49d2-9cdf-6cf219936c51",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

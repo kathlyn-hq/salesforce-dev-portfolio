@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The barangay water system's resident business record. Contact is used only as an optional Experience Cloud login bridge.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Resident</label>
+    <nameField>
+        <displayFormat>RES-{00000}</displayFormat>
+        <label>Resident Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Residents</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

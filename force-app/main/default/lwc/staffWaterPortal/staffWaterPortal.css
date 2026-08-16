@@ -1,0 +1,28 @@
+:host { --staff-navy: #032d60; --staff-blue: #0b5cab; display: block; color: #181818; }
+.staff-shell { max-width: 1180px; margin: 0 auto; padding: 1rem; }
+.staff-hero { align-items: center; background: linear-gradient(125deg, var(--staff-navy), var(--staff-blue)); border-radius: 1.2rem; color: white; display: flex; justify-content: space-between; padding: 1.7rem 2rem; }
+.eyebrow { color: #d8e6fe; font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
+.staff-hero h1 { font-size: 2rem; font-weight: 800; margin: .25rem 0; }
+.staff-hero p:last-child { color: #eef4ff; }
+.workspace-card, .notice { background: white; border: 1px solid #d8e2f2; border-radius: 1rem; margin-top: 1rem; padding: 1rem; }
+.notice { align-items: flex-start; display: flex; gap: .8rem; }
+.notice h2, .tool-intro h2 { color: var(--staff-navy); font-size: 1.05rem; font-weight: 800; }
+.notice p, .tool-intro p, .form-help { color: #61747c; margin-top: .2rem; }
+.tool-intro { background: #eef4ff; border-radius: .7rem; margin: .6rem 0 1rem; padding: .9rem; }
+.form-help { margin-bottom: .75rem; }
+.review-heading, .payment-review-title, .review-actions { align-items: center; display: flex; justify-content: space-between; gap: 1rem; }
+.review-heading h2 { color: var(--staff-navy); font-size: 1rem; font-weight: 800; }
+.review-heading p { color: #61747c; font-size: .8rem; margin-top: .2rem; }
+.queue-loading { min-height: 5rem; position: relative; }
+.queue-empty { background: #eef4ff; border-radius: .7rem; color: #526a73; margin-top: 1rem; padding: 1.5rem; text-align: center; }
+.payment-review-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+.payment-review-card { border: 1px solid #d8e2f2; border-radius: .8rem; padding: 1rem; }
+.payment-review-title span { color: #61747c; font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
+.payment-review-title h3 { color: var(--staff-navy); font-size: 1.05rem; font-weight: 800; }
+.payment-review-title strong { color: #0b5cab; font-size: 1.1rem; }
+.payment-review-card dl { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+.payment-review-card dt { color: #61747c; font-size: .68rem; }
+.payment-review-card dd { font-size: .85rem; font-weight: 600; margin-top: .05rem; overflow-wrap: anywhere; }
+.review-actions { border-top: 1px solid #eef1f6; justify-content: flex-end; margin-top: 1rem; padding-top: .8rem; }
+@media (max-width: 600px) { .staff-shell { padding: .5rem; } .staff-hero { border-radius: .8rem; padding: 1.2rem; } .staff-hero h1 { font-size: 1.55rem; } }
+@media (max-width: 800px) { .payment-review-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <label>Payment Method</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Cash</fullName><default>true</default><label>Cash</label></value>
+            <value><fullName>GCash</fullName><default>false</default><label>GCash</label></value>
+            <value><fullName>PayMaya</fullName><default>false</default><label>PayMaya</label></value>
+            <value><fullName>QR Code</fullName><default>false</default><label>QR Code</label></value>
+            <value><fullName>Bank Transfer</fullName><default>false</default><label>Bank Transfer</label></value>
+            <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

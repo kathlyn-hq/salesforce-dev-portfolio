@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Period_End_After_Start</fullName>
+    <active>true</active>
+    <errorConditionFormula>Billing_Period_End__c &lt; Billing_Period_Start__c</errorConditionFormula>
+    <errorDisplayField>Billing_Period_End__c</errorDisplayField>
+    <errorMessage>Billing Period End cannot be earlier than Billing Period Start.</errorMessage>
+</ValidationRule>
+

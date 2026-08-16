@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Internal billing and payment staff.</description>
+    <label>Water Billing Staff</label>
+    <permissionSets>Water_System_Staff_Base</permissionSets>
+    <permissionSets>Water_Billing_Function</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
+

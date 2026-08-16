@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Meter_Reading__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The meter reading used to calculate this bill.</description>
+    <label>Meter Reading</label>
+    <referenceTo>Meter_Reading__c</referenceTo>
+    <relationshipLabel>Billings</relationshipLabel>
+    <relationshipName>Billings</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>
+

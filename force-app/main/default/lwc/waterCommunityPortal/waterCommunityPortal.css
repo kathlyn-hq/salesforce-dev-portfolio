@@ -1,0 +1,7 @@
+:host { display: block; }
+.loading { min-height: 20rem; position: relative; }
+.error { background: #fff1f1; border-left: .3rem solid #ba0517; border-radius: .5rem; color: #7a1b1b; margin: 1rem; padding: 1rem; }
+.view-switcher { align-items: center; background: #eef4ff; border: 1px solid #d8e2f2; border-radius: .85rem; display: flex; justify-content: space-between; margin: 1rem auto 0; max-width: 1150px; padding: .8rem 1rem; }
+.switcher-label { color: #032d60; font-size: .7rem; font-weight: 800; letter-spacing: .11em; }
+.view-switcher p { color: #444; font-size: .8rem; margin-top: .15rem; }
+@media (max-width: 600px) { .view-switcher { align-items: flex-start; flex-direction: column; gap: .7rem; margin: .5rem; } }

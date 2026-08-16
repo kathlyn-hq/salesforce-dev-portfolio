@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resident_Or_Connection_Required</fullName>
+    <active>true</active>
+    <description>A document must be associated with a resident, a water connection, or both.</description>
+    <errorConditionFormula>AND(ISBLANK(Water_Resident__c), ISBLANK(Water_Connection__c))</errorConditionFormula>
+    <errorMessage>Select a Resident or Water Connection for this document.</errorMessage>
+</ValidationRule>

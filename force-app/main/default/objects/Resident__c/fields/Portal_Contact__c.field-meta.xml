@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Portal_Contact__c</fullName><deleteConstraint>SetNull</deleteConstraint><description>Optional hidden identity bridge to the Contact required by an Experience Cloud login.</description><label>Portal Contact</label><referenceTo>Contact</referenceTo><relationshipLabel>Water Resident Login</relationshipLabel><relationshipName>Water_Resident_Login</relationshipName><required>false</required><trackHistory>true</trackHistory><type>Lookup</type>
+</CustomField>
